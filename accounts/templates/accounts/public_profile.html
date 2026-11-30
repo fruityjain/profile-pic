@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ profile_user.username }}{% endblock %}
+{% block content %}
+<div class="card center">
+  {% include "accounts/_avatar.html" with profile=profile size=160 %}
+  <h1 style="margin-top:1rem">{{ profile_user.username }}</h1>
+  <p class="muted">{{ profile.bio|default:"No bio yet." }}</p>
+</div>
+{% endblock %}

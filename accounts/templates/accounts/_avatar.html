@@ -1,0 +1,7 @@
+{# Usage: {% include "accounts/_avatar.html" with profile=profile size=120 %} #}
+{% if profile.avatar %}
+  <img class="avatar" id="avatar-img" src="{{ profile.avatar.url }}" alt="{{ profile.user.username }}'s profile picture"
+       width="{{ size }}" height="{{ size }}">
+{% else %}
+  <span class="avatar" id="avatar-img" style="width:{{ size }}px;height:{{ size }}px;font-size:{{ size }}px;font-size:calc({{ size }}px / 3);">{{ profile.initials }}</span>
+{% endif %}

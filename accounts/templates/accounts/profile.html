@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}My profile{% endblock %}
+{% block content %}
+<div class="card center">
+  {% include "accounts/_avatar.html" with profile=profile size=140 %}
+  <h1 style="margin-top:1rem">{{ user.username }}</h1>
+  <p class="muted">{{ profile.bio|default:"No bio yet." }}</p>
+  <a href="{% url 'public_profile' user.username %}">View public page</a>
+</div>
+
+<div class="card">
+  <h2>Profile picture</h2>
+  <form method="post" action="{% url 'upload_avatar' %}" enctype="multipart/form-data">
+    {% csrf_token %}
+    <p>
+      {{ avatar_form.avatar }}
+      <span class="helptext">JPEG, PNG, GIF or WebP, up to 2 MB. It will be cropped to a square.</span>
+    </p>
+    <img id="preview" alt="Preview" style="display:none;width:96px;height:96px;border-radius:50%;object-fit:cover;margin-bottom:.8rem">
+    <div class="row">
+      <button type="submit">{% if profile.avatar %}Replace picture{% else %}Upload picture{% endif %}</button>
+    </div>
+  </form>
+  {% if profile.avatar %}
+  <form method="post" action="{% url 'remove_avatar' %}" style="margin-top:.6rem"
+        onsubmit="return confirm('Remove your profile picture?');">
+    {% csrf_token %}
+    <button type="submit" class="danger">Remove picture</button>
+  </form>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h2>Bio</h2>
+  <form method="post" action="{% url 'update_bio' %}">
+    {% csrf_token %}
+    <p>{{ bio_form.bio }}</p>
+    <button type="submit">Save bio</button>
+  </form>
+</div>
+
+<script>
+  // Show a preview of the chosen image before uploading
+  const input = document.getElementById("id_avatar");
+  const preview = document.getElementById("preview");
+  input.addEventListener("change", () => {
+    const file = input.files[0];
+    if (!file) { preview.style.display = "none"; return; }
+    preview.src = URL.createObjectURL(file);
+    preview.style.display = "block";
+  });
+</script>
+{% endblock %}
