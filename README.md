@@ -42,3 +42,6 @@ If PowerShell blocks activation: `Set-ExecutionPolicy -Scope CurrentUser RemoteS
 - Processed: rotated per EXIF, metadata (incl. GPS) stripped, centre-cropped, resized to 400x400, saved as JPEG.
 - Stored in `media/avatars/user_<id>/<random>.jpg`. The old file is deleted on replace, remove, or account deletion.
 - Limits are set in `config/settings.py` (`MAX_AVATAR_SIZE`, `AVATAR_DIMENSION`, `MAX_AVATAR_PIXELS`).
+
+## Setup Note
+Configured Git version control and ignored local environment/cache files.
